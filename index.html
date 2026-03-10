@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Laboratorio Canónico de Funciones</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+margin:0;
+}
+
+h1{
+margin-top:20px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.panel{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:12px;
+width:300px;
+}
+
+input{
+width:70px;
+margin:5px;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+td,th{
+border:1px solid white;
+padding:5px;
+}
+
+canvas{
+background:white;
+border-radius:10px;
+}
+
+button{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+border-radius:8px;
+background:#06d6a0;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#ffd166;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Laboratorio Matemático de Funciones</h1>
+<p>Explora ecuación, tabla y gráfica simultáneamente</p>
+
+<div class="container">
+
+<div class="panel">
+
+<h3>Ecuación cuadrática</h3>
+
+f(x)=
+
+<input id="a" value="1">x² +
+
+<input id="b" value="0">x +
+
+<input id="c" value="0">
+
+<br>
+
+<button onclick="actualizar()">Actualizar</button>
+<button onclick="reto()">Modo reto</button>
+
+</div>
+
+<div class="panel">
+
+<h3>Tabla de valores</h3>
+
+<table id="tabla">
+
+<tr>
+<th>x</th>
+<th>f(x)</th>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<canvas id="grafica" width="800" height="400"></canvas>
+
+<script>
+
+const ctx=document.getElementById("grafica");
+
+let chart=new Chart(ctx,{
+type:"line",
+data:{
+labels:[],
+datasets:[
+{
+label:"Tu función",
+borderColor:"#06d6a0",
+data:[],
+tension:0.3
+},
+{
+label:"Función objetivo",
+borderColor:"#ff006e",
+data:[],
+borderDash:[6,6],
+tension:0.3
+}
+]
+},
+options:{
+responsive:true
+}
+});
+
+let objetivo={a:0,b:0,c:0};
+
+function f(x,a,b,c){
+
+return a*x*x + b*x + c;
+
+}
+
+function actualizar(){
+
+let a=parseFloat(document.getElementById("a").value);
+let b=parseFloat(document.getElementById("b").value);
+let c=parseFloat(document.getElementById("c").value);
+
+let x=[];
+let y=[];
+
+let tabla=document.getElementById("tabla");
+
+tabla.innerHTML="<tr><th>x</th><th>f(x)</th></tr>";
+
+for(let i=-5;i<=5;i++){
+
+let fx=f(i,a,b,c);
+
+x.push(i);
+
+y.push(fx);
+
+tabla.innerHTML+=
+
+"<tr><td>"+i+"</td><td>"+fx.toFixed(2)+"</td></tr>";
+
+}
+
+chart.data.labels=x;
+chart.data.datasets[0].data=y;
+
+chart.update();
+
+}
+
+function reto(){
+
+objetivo.a=(Math.random()*4-2).toFixed(1);
+objetivo.b=(Math.random()*6-3).toFixed(1);
+objetivo.c=(Math.random()*6-3).toFixed(1);
+
+let x=[];
+let y=[];
+
+for(let i=-5;i<=5;i++){
+
+x.push(i);
+
+y.push(f(i,objetivo.a,objetivo.b,objetivo.c));
+
+}
+
+chart.data.datasets[1].data=y;
+
+chart.update();
+
+alert("Reto: Ajusta la ecuación para copiar la gráfica punteada.");
+
+}
+
+actualizar();
+
+</script>
+
+</body>
+</html>
